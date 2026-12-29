@@ -1,7 +1,7 @@
 """Test configuration.
 
 The tests talk to a simulated camera on 127.0.0.1, so real sockets are needed.
-pytest-homeassistant-custom-component blocks them before every test; turn that
+pytest-homeassistant blocks them before every test; turn that
 blocking off for this test suite.
 """
 

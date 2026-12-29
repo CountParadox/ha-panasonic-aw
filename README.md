@@ -1,14 +1,12 @@
 # Panasonic AW PTZ Camera for Home Assistant
 
-A Home Assistant custom integration (installable through HACS) for Panasonic
-professional PTZ cameras that speak the AW HTTP protocol (`aw_ptz` / `aw_cam`),
-such as the AW-HE38, AW-HE40, AW-HE42, AW-UE70 and similar.
+Home Assistant integration for Panasonic professional PTZ cameras that speak the AW
+HTTP protocol (`aw_ptz` / `aw_cam`), such as the AW-HE38, AW-HE40, AW-HE42, AW-UE70
+and similar. It talks to the camera directly over your LAN. No cloud, no extra
+software.
 
-It talks to the camera directly over your LAN. No cloud, no extra software.
-
-> **Status:** tested against an AW-HE38 (firmware 2.1) for status polling,
-> snapshots, the RTSP stream and stop. Other models in the family should work but
-> are untested.
+> **Tested with:** AW-HE38 (firmware 2.1), for status polling, snapshots, the RTSP
+> stream and stop. Other models in the family should work, but are untested.
 
 ## Features
 
@@ -28,16 +26,22 @@ rejects are not created as entities.
 
 ## Installation
 
-### HACS
+### Home Assistant Marketplace
 
-1. In HACS open the menu (top right) and choose **Custom repositories**.
-2. Add `https://github.com/CountParadox/ha-panasonic-aw` with type **Integration**.
-3. Install **Panasonic AW PTZ Camera** and restart Home Assistant.
+[![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=CountParadox&repository=ha-panasonic-aw&category=integration)
+
+1. Press the button above. If the Marketplace doesn't know this repository yet, it
+   offers to add it as a custom repository first.
+2. Install **Panasonic AW PTZ Camera** and restart Home Assistant.
+
+The Marketplace needs Home Assistant 2026.11 or later. On earlier versions, add
+`https://github.com/CountParadox/ha-panasonic-aw` with type **Integration** under
+**Custom repositories** in HACS.
 
 ### Manual
 
-Copy `custom_components/panasonic_aw` into your Home Assistant `config/custom_components`
-folder and restart.
+Copy `custom_components/panasonic_aw` into your Home Assistant
+`config/custom_components` folder and restart.
 
 ## Setup
 
@@ -134,11 +138,11 @@ response_variable: answer
 ## Development
 
 ```bash
-pip install pytest-homeassistant-custom-component
+pip install pytest-homeassistant
 ```
 
 ```bash
-pytest tests
+pytest -p pytest_homeassistant tests
 ```
 
 The protocol client lives in `custom_components/panasonic_aw/api.py` and has no
@@ -151,3 +155,7 @@ The Home Assistant test harness does not support Windows.
 Panasonic and the Panasonic logo are trademarks of Panasonic Holdings
 Corporation. The logo is used only to identify the cameras this integration
 controls; this project is not affiliated with or endorsed by Panasonic.
+
+## More integrations
+
+All of my Home Assistant integrations: <https://countparadox.github.io/ha-integrations/>

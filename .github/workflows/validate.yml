@@ -27,5 +27,6 @@ jobs:
         with:
           python-version: "3.14"
       # The camera platform needs these; Home Assistant itself always ships them.
-      - run: pip install pytest-homeassistant-custom-component PyTurboJPEG av numpy
-      - run: pytest tests
+      - run: pip install pytest-homeassistant PyTurboJPEG av numpy
+      # Loaded first, because Home Assistant has to be imported before httpx.
+      - run: pytest -p pytest_homeassistant tests
