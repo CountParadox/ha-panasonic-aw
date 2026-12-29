@@ -1,17 +1,17 @@
 """Set the integration up inside Home Assistant against the simulated camera.
 
-Skipped unless pytest-homeassistant-custom-component is installed.
+Skipped unless pytest-homeassistant is installed.
 """
 
 from __future__ import annotations
 
 import pytest
 
-pytest.importorskip("pytest_homeassistant_custom_component")
+pytest.importorskip("pytest_homeassistant")
 
 from aiohttp import web  # noqa: E402
 from homeassistant.core import HomeAssistant  # noqa: E402
-from pytest_homeassistant_custom_component.common import MockConfigEntry  # noqa: E402
+from pytest_homeassistant.common import MockConfigEntry  # noqa: E402
 from test_api import FakeCamera  # noqa: E402
 
 DOMAIN = "panasonic_aw"

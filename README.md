@@ -138,11 +138,11 @@ response_variable: answer
 ## Development
 
 ```bash
-pip install pytest-homeassistant-custom-component
+pip install pytest-homeassistant
 ```
 
 ```bash
-pytest tests
+pytest -p pytest_homeassistant tests
 ```
 
 The protocol client lives in `custom_components/panasonic_aw/api.py` and has no
